@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.mvn/
+.git/
+.gitignore
+Dockerfile
+docker-compose.yml
+deploy/
+*.md
+benchmark/

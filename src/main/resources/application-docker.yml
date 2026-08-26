@@ -1,0 +1,6 @@
+# docker-compose 启动时使用：SPRING_PROFILES_ACTIVE=docker
+# 该 profile 通过 service 名访问中间件，密码由 docker-compose env 注入
+logging:
+  level:
+    com.example.seckill.mapper: info
+    root: info

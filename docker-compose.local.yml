@@ -1,0 +1,46 @@
+# 复用本机 MySQL 的精简编排：只起 Redis/RabbitMQ/Prometheus
+# 用法：docker compose -f docker-compose.local.yml up -d
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: seckill-redis
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - allkeys-lru
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: seckill-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: seckill-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./deploy/prometheus/prometheus-local.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9091:9090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

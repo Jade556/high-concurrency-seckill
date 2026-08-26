@@ -1,0 +1,12 @@
+# Prometheus 抓取本机的 App（App 跑在宿主机 9090）
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "seckill-app"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["host.docker.internal:9090"]
+        labels:
+          application: seckill-demo

@@ -1,0 +1,39 @@
+# 构建产物
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# 日志
+*.log
+logs/
+
+# 本机外部配置（不要提交真实密码）
+/application.yml
+/application-local.yml
+.env
+
+# JMeter 输出
+benchmark/results/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 备份/临时配置（可能含真实密码，勿提交）
+*.bak
+application*.yml.bak
+
+# 文档：论文全文公开有查重风险；复习手册是私人面试笔记，含速记体的
+# 不严谨表述，公开只有风险没收益。仅放行压测报告。
+# 注意用 docs/* 而非 docs/ —— 目录级排除会让下面的否定模式失效。
+docs/*
+!docs/benchmark.md

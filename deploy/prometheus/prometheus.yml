@@ -1,0 +1,12 @@
+# Prometheus 配置 - 抓取 seckill-app 的 /actuator/prometheus
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "seckill-app"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["app:9090"]
+        labels:
+          application: seckill-demo
